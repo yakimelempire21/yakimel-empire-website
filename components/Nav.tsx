@@ -10,9 +10,10 @@ import { NAV_LINKS, whatsappUrl } from "@/lib/site";
 import { consultationHref } from "@/lib/services";
 
 const SERVICES = [
-  { icon: Globe, title: "Business Websites", body: "Professional website from $1,500", href: "/services" },
-  { icon: ShoppingBag, title: "Shopify Stores", body: "New stores and full rebuilds", href: "/pricing" },
-  { icon: Smartphone, title: "Apps & AI Development", body: "Custom apps, dashboards, automation", href: consultationHref("App & AI Development") },
+  { icon: Globe, title: "Business Website", body: "$1,500 + $199/mo · Live in 7 days", href: "/pricing" },
+  { icon: ShoppingBag, title: "Shopify Store Rebuild", body: "$2,500 + $149/mo · Live in 14 days", href: "/pricing" },
+  { icon: Smartphone, title: "Clinic & Booking", body: "$3,000 + $399/mo · Online booking", href: "/demo/clinic" },
+  { icon: ArrowRight, title: "Apps & AI Systems", body: "From $8,000 · Custom software", href: consultationHref("Custom App & AI Systems") },
 ];
 
 const WA_ICON =

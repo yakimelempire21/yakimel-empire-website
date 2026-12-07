@@ -1,17 +1,63 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { consultationHref, services } from "@/lib/services";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import Spotlight from "@/components/motion/Spotlight";
+import { useLanguage, type Lang } from "@/lib/language";
 
-const FEATURED = ["business-website", "shopify-store-setup", "dropshipping-website", "app-ai-development"];
-const EXTRAS = ["business-consultation", "website-redesign", "website-maintenance", "private-training"];
+const FEATURED = ["business-website", "clinic-website", "shopify-store-setup", "app-ai-development"];
+const EXTRAS = ["website-redesign", "dropshipping-website", "website-maintenance", "business-consultation"];
 
 const pick = (slugs: string[]) =>
   slugs.map((s) => services.find((x) => x.slug === s)).filter((x) => x !== undefined);
 
+const COPY: Record<
+  Lang,
+  {
+    eyebrow: string;
+    heading: string;
+    allLink: string;
+    demoLink: string;
+    getStarted: string;
+    addonsLabel: string;
+    note: string;
+  }
+> = {
+  en: {
+    eyebrow: "Packages & Pricing",
+    heading: "What we build, and exactly what it costs.",
+    allLink: "Compare all packages",
+    demoLink: "Try demo",
+    getStarted: "Book a free call",
+    addonsLabel: "Also available",
+    note: "50% to start, 50% at launch. Monthly care plans include hosting, security, backups and small edits. Domain name and third-party platform subscriptions (like Shopify) are billed separately.",
+  },
+  ht: {
+    eyebrow: "Pake & Pri",
+    heading: "Sa nou bati, ak pri egzak chak pake.",
+    allLink: "Konpare tout pake yo",
+    demoLink: "Teste demo",
+    getStarted: "Rezeve apèl gratis",
+    addonsLabel: "Lòt sèvis disponib",
+    note: "50% pou kòmanse, 50% lè sit la an liy. Plan chak mwa a gen hosting, sekirite, backup ak ti chanjman enkli. Non domèn ak abònman ekstèn (tankou Shopify) peye apa.",
+  },
+  fr: {
+    eyebrow: "Forfaits & Tarifs",
+    heading: "Ce que nous créons, à prix clair et transparent.",
+    allLink: "Comparer tous les forfaits",
+    demoLink: "Voir la démo",
+    getStarted: "Appel gratuit",
+    addonsLabel: "Autres prestations",
+    note: "50 % au démarrage, 50 % à la mise en ligne. Le forfait mensuel couvre l'hébergement, la sécurité, les sauvegardes et les petites modifications. Nom de domaine et abonnements tiers (ex. Shopify) facturés séparément.",
+  },
+};
+
 export default function HomeServices() {
+  const [lang] = useLanguage();
+  const c = COPY[lang];
   const featured = pick(FEATURED);
   const extras = pick(EXTRAS);
 
@@ -20,16 +66,16 @@ export default function HomeServices() {
       <div className="mx-auto max-w-7xl md:px-4">
         <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-brand">Services & Pricing</p>
-            <h2 className="mt-3 max-w-2xl font-display text-3xl font-semibold md:text-5xl lg:text-6xl">
-              What we build, and what it costs.
+            <p className="text-sm font-semibold text-brand">{c.eyebrow}</p>
+            <h2 className="mt-2 max-w-2xl text-balance font-display text-3xl font-semibold md:text-5xl">
+              {c.heading}
             </h2>
           </div>
           <Link
-            href="/services"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-dim-invert transition-colors hover:text-ink-invert"
+            href="/pricing"
+            className="inline-flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-brand underline-offset-4 hover:underline"
           >
-            All services & packages <ArrowRight size={14} aria-hidden="true" />
+            {c.allLink} <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </Reveal>
 
@@ -37,58 +83,78 @@ export default function HomeServices() {
           {featured.map((s) => (
             <RevealItem key={s.slug}>
               <Spotlight className="h-full rounded-2xl">
-              <Link
-                href={consultationHref(s.title)}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink-invert/15 bg-surface/60 transition-all duration-500 hover:-translate-y-1 hover:border-brand/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={s.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-display text-xl font-bold">{s.title}</h3>
-                  <p className="mt-3">
-                    {s.priceLabel && (
-                      <span className="block text-xs uppercase tracking-widest text-dim-invert">
-                        {s.priceLabel}
-                      </span>
-                    )}
-                    <span className="font-display text-3xl font-bold text-brand">{s.price}</span>
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-dim-invert">{s.description}</p>
-                  <span className="mt-auto inline-flex items-center gap-2 pt-6 font-mono text-xs uppercase tracking-widest text-ink-invert">
-                    Get started
-                    <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
-                  </span>
-                </div>
-              </Link>
+                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink/12 bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/50">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-cream">
+                    <Image
+                      src={s.image}
+                      alt={s.title}
+                      fill
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="font-display text-xl font-bold text-ink">{s.title}</h3>
+                    <div className="mt-3">
+                      {s.priceLabel && (
+                        <span className="block text-xs text-dim">{s.priceLabel}</span>
+                      )}
+                      <p className="font-display text-3xl font-bold tabular-nums text-brand">
+                        {s.price}
+                        {s.unit && (
+                          <span className="ml-1.5 font-body text-sm font-medium text-dim">
+                            {s.unit}
+                          </span>
+                        )}
+                      </p>
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-dim">{s.description}</p>
+                    <div className="mt-auto flex items-center justify-between gap-3 border-t border-ink/10 pt-4 mt-6">
+                      <Link
+                        href={consultationHref(s.title)}
+                        className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-ink transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                      >
+                        {c.getStarted}
+                        <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+                      </Link>
+                      {s.demoHref && (
+                        <Link
+                          href={s.demoHref}
+                          className="whitespace-nowrap text-xs font-semibold text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                        >
+                          {c.demoLink} ↗
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </article>
               </Spotlight>
             </RevealItem>
           ))}
         </RevealGroup>
 
-        <ul className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-ink-invert/15 bg-ink-invert/10 sm:grid-cols-2 lg:grid-cols-4">
-          {extras.map((s) => (
-            <li key={s.slug} className="bg-bg-dark p-6">
-              <p className="font-display font-bold">{s.title}</p>
-              <p className="mt-1 text-sm text-dim-invert">
-                {s.priceLabel ? `${s.priceLabel} ` : ""}
-                <span className="font-semibold text-ink-invert">{s.price}</span>
-                {s.unit ? ` ${s.unit}` : ""}
-              </p>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-8">
+          <p className="mb-3 text-xs font-semibold text-dim">{c.addonsLabel}</p>
+          <ul className="grid gap-px overflow-hidden rounded-2xl border border-ink/12 bg-ink/10 sm:grid-cols-2 lg:grid-cols-4">
+            {extras.map((s) => (
+              <li key={s.slug} className="bg-cream p-5">
+                <Link
+                  href={consultationHref(s.title)}
+                  className="block transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                >
+                  <p className="font-display font-bold text-ink">{s.title}</p>
+                  <p className="mt-1 text-sm tabular-nums text-dim">
+                    {s.priceLabel ? `${s.priceLabel} ` : ""}
+                    <span className="font-semibold text-brand">{s.price}</span>
+                    {s.unit ? ` ${s.unit}` : ""}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-        <p className="mt-6 text-sm text-dim-invert">
-          Domain, hosting, premium themes, platform subscriptions and third-party fees are billed
-          separately.
-        </p>
+        <p className="mt-6 max-w-3xl text-sm text-dim">{c.note}</p>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { NAV_LINKS, SITE } from "@/lib/site";
+import { NAV_LINKS, SITE, whatsappUrl } from "@/lib/site";
+import { LanguageSwitch } from "@/lib/language";
 
 const LINKS = [...NAV_LINKS, { label: "Our Work", href: "/templates" }, { label: "FAQ", href: "/faq" }];
 
@@ -10,7 +11,7 @@ const LEGAL = [
 ];
 
 // Brand icons are inline SVG (lucide-react no longer ships brand marks).
-// URLs come from lib/site.ts; icons without a URL are hidden.
+// URLs come from lib/site.ts; icons without a URL are hidden so there are never dead links.
 const SOCIAL_ICONS = [
   {
     label: "LinkedIn",
@@ -36,10 +37,11 @@ const focus =
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const wa = whatsappUrl("Hi Yakimel Empire, I'd like to talk about a project.");
 
   return (
-    <footer className="bg-brand text-white/75 py-14 px-6">
-      <div className="mx-auto max-w-7xl flex flex-col gap-8 md:flex-row md:items-center md:justify-between md:px-4">
+    <footer className="bg-brand px-6 py-14 text-white/80">
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-center md:justify-between md:px-4">
         <div>
           <Image
             src="/yakimel-logo-full.png?v=2"
@@ -49,16 +51,16 @@ export default function Footer() {
             className="mb-3"
             unoptimized
           />
-          <div className="font-mono text-xs">Technology. Innovation. Future.</div>
+          <p className="text-xs text-white/75">English · Kreyòl · Français · US, Canada &amp; Haiti</p>
         </div>
 
         <nav aria-label="Footer">
-          <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
+          <ul className="flex flex-wrap gap-x-7 gap-y-3 text-sm">
             {LINKS.map((link) => (
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  className={`transition-colors hover:text-white ${focus}`}
+                  className={`whitespace-nowrap transition-colors hover:text-white ${focus}`}
                 >
                   {link.label}
                 </Link>
@@ -67,29 +69,32 @@ export default function Footer() {
           </ul>
         </nav>
 
-        {SOCIALS.length > 0 && (
-        <ul className="flex items-center gap-5">
-          {SOCIALS.map((s) => (
-            <li key={s.label}>
-              <a
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${s.label} (opens in a new tab)`}
-                className={`block transition-colors hover:text-white ${focus}`}
-              >
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                  <path d={s.path} />
-                </svg>
-              </a>
-            </li>
-          ))}
-        </ul>
-        )}
+        <div className="flex flex-wrap items-center gap-4">
+          <LanguageSwitch tone="dark" />
+          {SOCIALS.length > 0 && (
+            <ul className="flex items-center gap-4">
+              {SOCIALS.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${s.label} (opens in a new tab)`}
+                    className={`block transition-colors hover:text-white ${focus}`}
+                  >
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                      <path d={s.path} />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
 
-      <div className="mx-auto mt-10 max-w-7xl flex flex-col gap-2 border-t border-white/15 pt-6 font-mono text-xs md:flex-row md:justify-between md:px-4">
-        <div className="flex flex-wrap gap-x-6 gap-y-2">
+      <div className="mx-auto mt-10 flex max-w-7xl flex-col gap-3 border-t border-white/15 pt-6 text-xs md:flex-row md:items-center md:justify-between md:px-4">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <span>{SITE.location}</span>
           {SITE.email && (
             <a href={`mailto:${SITE.email}`} className={`transition-colors hover:text-white ${focus}`}>
@@ -101,8 +106,18 @@ export default function Footer() {
               {SITE.phoneDisplay || SITE.phone}
             </a>
           )}
+          {wa && (
+            <a href={wa} target="_blank" rel="noopener noreferrer" className={`transition-colors hover:text-white ${focus}`}>
+              WhatsApp ↗
+            </a>
+          )}
+          {SITE.googleReviewUrl && (
+            <a href={SITE.googleReviewUrl} target="_blank" rel="noopener noreferrer" className={`transition-colors hover:text-white ${focus}`}>
+              Google Reviews ↗
+            </a>
+          )}
         </div>
-        <div className="flex flex-wrap gap-x-6 gap-y-2">
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
           {LEGAL.map((l) => (
             <Link key={l.href} href={l.href} className={`transition-colors hover:text-white ${focus}`}>
               {l.label}

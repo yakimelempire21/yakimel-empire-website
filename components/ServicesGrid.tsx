@@ -55,7 +55,7 @@ export default function ServicesGrid() {
 
                 <p className="mt-3 text-sm leading-snug text-dim-invert">{s.description}</p>
 
-                <div className="mt-auto pt-5">
+                <div className="mt-auto flex flex-wrap items-center gap-4 pt-5">
                   {s.action === "link" ? (
                     <Link href={consultationHref(s.title)} className={button}>
                       {s.buttonLabel}
@@ -74,6 +74,14 @@ export default function ServicesGrid() {
                       {s.buttonLabel}
                       <span className="sr-only"> for {s.title}</span>
                     </button>
+                  )}
+                  {s.demoHref && (
+                    <Link
+                      href={s.demoHref}
+                      className={`whitespace-nowrap text-sm font-semibold text-brand underline-offset-4 hover:underline ${focus}`}
+                    >
+                      Try live demo →
+                    </Link>
                   )}
                 </div>
               </div>

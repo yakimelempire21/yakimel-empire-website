@@ -107,8 +107,12 @@ const FAQ = [
     a: "50% of the setup fee to start and 50% at launch. The monthly plan starts once you are live. You can cancel the monthly plan with 30 days' notice.",
   },
   {
-    q: "Do you work with businesses in Haiti?",
-    a: "Yes. We work with businesses in Haiti, the United States, Canada and the wider diaspora. Ask us about local payment options.",
+    q: "Do you work with businesses in Haiti and the diaspora?",
+    a: "Yes. We work with businesses in the United States, Canada, Haiti and the wider diaspora — and our team speaks English, Kreyòl, and Français. Ask us about local payment options.",
+  },
+  {
+    q: "Is the first call really free?",
+    a: "Yes. Every project starts with a free 20-minute discovery call to understand your business and send a clear written quote. If you only need a 45-minute standalone tech audit without building with us, that session is $75.",
   },
 ];
 

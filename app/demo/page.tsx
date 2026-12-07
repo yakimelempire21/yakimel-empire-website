@@ -83,8 +83,8 @@ export default function DemosPage() {
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-ink/70">Live demos</p>
           <h1 className="mt-3 font-display text-4xl font-bold leading-tight md:text-6xl">Try your future website before you buy.</h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-ink/80">
-            Click around, book an appointment, place an order This is exactly what your
-            customers will see, with your name, photos and prices.
+            Click around, book an appointment, or place an order. This is exactly what your
+            customers will see — with your name, photos and prices.
           </p>
         </Reveal>
         <ul className="relative mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-3 px-6 text-sm font-medium">
