@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { and, count, eq, gt } from "drizzle-orm";
 import { notifyArea } from "@/lib/admin/notify";
 import { RESUME_EXTENSIONS, RESUME_TYPES } from "@/lib/careers";
-import { db, tables as t } from "@/lib/db";
+import { databaseConfigured, db, tables as t } from "@/lib/db";
 import { CONTACT_INBOX, createTransport, fromAddress, mailConfigured } from "@/lib/mailer";
 import { MAX_UPLOAD_BYTES, storageConfigured, uploadFile } from "@/lib/storage";
 
@@ -39,6 +39,10 @@ export async function POST(request: Request) {
   const linkUrl = field(form, "linkUrl", 300);
   if (linkUrl && !/^https?:\/\//i.test(linkUrl)) {
     return fail("Enter a full link that starts with https://", 400, "linkUrl");
+  }
+
+  if (!databaseConfigured()) {
+    return fail("Applications are temporarily unavailable. Please try again later.", 503);
   }
 
   const ipAddress = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null;

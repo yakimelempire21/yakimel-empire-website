@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { and, count, eq, gt } from "drizzle-orm";
 import { notifyArea } from "@/lib/admin/notify";
-import { db, tables as t } from "@/lib/db";
+import { databaseConfigured, db, tables as t } from "@/lib/db";
 
 const clip = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -21,6 +21,10 @@ export async function POST(request: Request) {
   const rating = Number(data.rating);
   if (!name || body.length < 10 || !Number.isInteger(rating) || rating < 1 || rating > 5) {
     return NextResponse.json({ error: "Please add your name, a rating and a few words about your experience." }, { status: 400 });
+  }
+
+  if (!databaseConfigured()) {
+    return NextResponse.json({ error: "Reviews are temporarily unavailable. Please try again later." }, { status: 503 });
   }
 
   const ipAddress = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null;

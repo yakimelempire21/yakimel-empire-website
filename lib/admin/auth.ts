@@ -5,7 +5,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
 import { and, count, eq, gt, isNull } from "drizzle-orm";
-import { db, tables as t } from "@/lib/db";
+import { databaseConfigured, db, tables as t } from "@/lib/db";
 import { canAccess, type Area, type RoleKey } from "./roles";
 
 export const SESSION_COOKIE = "ye_session";
@@ -36,7 +36,7 @@ async function requestMeta() {
 /** The signed-in user for this request, or null. Cached per request. */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!token) return null;
+  if (!token || !databaseConfigured()) return null;
 
   const [row] = await db
     .select({

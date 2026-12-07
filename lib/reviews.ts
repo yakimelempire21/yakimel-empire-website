@@ -1,6 +1,6 @@
 import "server-only";
 import { and, desc, eq } from "drizzle-orm";
-import { db, tables as t } from "@/lib/db";
+import { databaseConfigured, db, tables as t } from "@/lib/db";
 
 export type PublicReview = {
   id: string;
@@ -13,6 +13,7 @@ export type PublicReview = {
 
 /** Approved reviews whose authors agreed to be shown. Never throws: no reviews → []. */
 export async function publishedReviews(limit = 6): Promise<PublicReview[]> {
+  if (!databaseConfigured()) return [];
   try {
     return await db
       .select({
