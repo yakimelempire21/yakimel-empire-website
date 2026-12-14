@@ -1,21 +1,22 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Website palette: sky blue, cream and deep green. */
-  --color-bg: #F8F4EC;
-  --color-bg-dark: #B8E2EE;
-  --color-sky: #B8E2EE;
-  --color-cream: #F8F4EC;
+  /* Editorial Studio palette: warm alabaster, honed limestone, deep sovereign emerald, and burnished brass. */
+  --color-bg: #FAF8F4;
+  --color-bg-dark: #0A251F;
+  --color-sky: #EDF2EE;
+  --color-cream: #F2EEE6;
   --color-surface: #FFFFFF;
-  --color-ink: #0E3B32;
-  --color-ink-invert: #0E3B32;
-  --color-dim: #42605A;
-  --color-dim-invert: #42605A;
-  --color-brand: #0F4C3F;
-  --color-brand-dark: #0A3329;
-  --color-mint: #2FB39A;
+  --color-ink: #0B2620;
+  --color-ink-invert: #0B2620;
+  --color-dim: #4A5F59;
+  --color-dim-invert: #4A5F59;
+  --color-brand: #0D3B30;
+  --color-brand-dark: #07241D;
+  --color-gold: #B3853B;
+  --color-mint: #2A8C78;
 
-  /* YAKIMEL OS (Command Center) palette: same deep green, sky blue and cream as the website. */
+  /* YAKIMEL OS (Command Center) palette: preserved for institutional console screens. */
   --color-os-bg: #F4F1EA;
   --color-os-ink: #0E3B32;
   --color-os-muted: #42605A;
@@ -29,9 +30,9 @@
   --color-os-pink: #F8DCCB;
   --color-os-mint: #D4F0BC;
 
-  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jb-mono), ui-monospace, monospace;
 }
 
 /* Smooth jumps to #anchors, except for people who ask for less motion. */
@@ -53,9 +54,9 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Sleek, tight headlines. */
+/* Refined editorial serif display headlines. */
 .font-display {
-  letter-spacing: -0.035em;
+  letter-spacing: -0.024em;
 }
 
 /* Infinite marquee (pauses on hover, stops for reduced motion). */
@@ -83,7 +84,7 @@ html.lenis body {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.3s;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(15, 76, 63, 0.10), transparent 45%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(13, 59, 48, 0.07), transparent 45%);
   z-index: -1;
 }
 .spotlight:hover::after {
@@ -91,8 +92,8 @@ html.lenis body {
 }
 
 body {
-  background-color: #F8F4EC;
-  color: #0E3B32;
+  background-color: #FAF8F4;
+  color: #0B2620;
 }
 
 @keyframes fadeUp {

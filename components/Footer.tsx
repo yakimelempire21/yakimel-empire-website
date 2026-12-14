@@ -40,18 +40,18 @@ export default function Footer() {
   const wa = whatsappUrl("Hi Yakimel Empire, I'd like to talk about a project.");
 
   return (
-    <footer className="bg-brand px-6 py-14 text-white/80">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-center md:justify-between md:px-4">
+    <footer className="border-t border-white/10 bg-[#061C17] px-6 py-16 text-white/75 md:px-10">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 md:flex-row md:items-center md:justify-between">
         <div>
           <Image
             src="/yakimel-logo-full.png?v=2"
             alt="Yakimel Empire LLC"
-            width={160}
-            height={160}
+            width={150}
+            height={150}
             className="mb-3"
             unoptimized
           />
-          <p className="text-xs text-white/75">English · Kreyòl · Français · US, Canada &amp; Haiti</p>
+          <p className="text-xs text-white/65">English · Kreyòl · Français · US, Canada &amp; Haiti</p>
         </div>
 
         <nav aria-label="Footer">
@@ -93,7 +93,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-10 flex max-w-7xl flex-col gap-3 border-t border-white/15 pt-6 text-xs md:flex-row md:items-center md:justify-between md:px-4">
+      <div className="mx-auto mt-12 flex max-w-7xl flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/60 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <span>{SITE.location}</span>
           {SITE.email && (

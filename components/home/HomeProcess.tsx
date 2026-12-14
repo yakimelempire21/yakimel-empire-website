@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { useLanguage, type Lang } from "@/lib/language";
 
@@ -10,34 +11,43 @@ const COPY: Record<
   {
     eyebrow: string;
     heading: string;
+    sub: string;
+    cta: string;
+    caption: string;
     steps: { title: string; body: string }[];
   }
 > = {
   en: {
-    eyebrow: "How It Works",
-    heading: "From first call to launch in four simple steps.",
+    eyebrow: "How We Work",
+    heading: "From first conversation to launch in four disciplined steps.",
+    sub: "No endless agencies, no vague retainers. You know the exact scope, timeline and investment before we write a line of code.",
+    cta: "Start with a free 20-min call",
+    caption: "New York engineering & design studio · Serving businesses across the US, Canada & Haiti",
     steps: [
       {
-        title: "Book a free 20-min call",
-        body: "Tell us about your business, your customers and which demo or features you like. Available in English, Kreyòl or Français.",
+        title: "Book a free 20-min discovery call",
+        body: "Tell us about your business, your customers and which live demo fits your vision. We speak English, Kreyòl and Français.",
       },
       {
-        title: "Get a fixed written quote",
-        body: "Receive an exact scope, fixed price and launch date in writing within 24 hours. Pay 50% to start — no hidden fees.",
+        title: "Receive a fixed written proposal",
+        body: "Within 24 hours you receive an exact scope, fixed price and guaranteed launch date. Pay 50% to begin — zero hidden fees.",
       },
       {
-        title: "Design & build",
-        body: "We build your mobile-first site or store around your brand and share a live preview link so you can request edits before launch.",
+        title: "Custom design & live preview",
+        body: "We craft your mobile-first website or store around your photography and brand, then share a live staging link for your revisions.",
       },
       {
-        title: "Launch & ongoing care",
-        body: "Once you approve, pay the remaining 50% and go live. Your monthly care plan covers hosting, security, backups and small updates.",
+        title: "Launch & ongoing monthly care",
+        body: "Once you approve, settle the final 50% and go live. Hosting, SSL security, backups and small monthly edits are all handled for you.",
       },
     ],
   },
   ht: {
-    eyebrow: "Kijan Sa Mache",
-    heading: "Depi premye apèl la rive sou lansman an nan 4 etap senp.",
+    eyebrow: "Kijan Nou Travay",
+    heading: "Depi premye konvèsasyon an rive sou lansman an nan 4 etap klè.",
+    sub: "Pa gen pèdi tan ni frè kache. Ou konnen egzakteman sa n ap bati, konbyen l koute ak ki jou l ap an liy anvan menm nou kòmanse.",
+    cta: "Kòmanse ak yon apèl gratis (20 min)",
+    caption: "Estidyo konsepsyon ak enjenyeri New York · Ozetazini, Kanada & Ayiti",
     steps: [
       {
         title: "Rezeve yon apèl gratis 20 minit",
@@ -48,7 +58,7 @@ const COPY: Record<
         body: "Nou voye detay travay la, pri egzak la ak dat livrezon an nan 24 èdtan. Ou peye 50% pou kòmanse — san frè kache.",
       },
       {
-        title: "Konsepsyon ak konstriksyon",
+        title: "Konsepsyon sou mezi ak preview vivan",
         body: "Nou bati sit la oswa boutik la pou telefòn an premye, epi nou voye yon lyen pou w wè l epi mande ajisteman anvan lansman.",
       },
       {
@@ -58,19 +68,22 @@ const COPY: Record<
     ],
   },
   fr: {
-    eyebrow: "Comment Ça Marche",
-    heading: "Du premier appel à la mise en ligne en quatre étapes.",
+    eyebrow: "Notre Méthode",
+    heading: "Du premier échange à la mise en ligne en quatre étapes.",
+    sub: "Un processus transparent, sans surprise. Vous connaissez le périmètre exact, le calendrier et le tarif fixe avant le démarrage.",
+    cta: "Démarrer par un appel gratuit (20 min)",
+    caption: "Studio digital & ingénierie à New York · États-Unis, Canada & Haïti",
     steps: [
       {
         title: "Appel découverte gratuit (20 min)",
         body: "Présentez-nous votre activité, vos clients et la démo qui vous plaît. Échange possible en Français, Kreyòl ou Anglais.",
       },
       {
-        title: "Devis écrit et prix fixe",
+        title: "Proposition écrite à prix fixe",
         body: "Vous recevez le périmètre exact, le tarif fixe et la date de livraison sous 24 h. 50 % au démarrage, sans frais cachés.",
       },
       {
-        title: "Design et développement",
+        title: "Design sur mesure et prévisualisation",
         body: "Nous créons votre site ou boutique mobile-first et vous partageons un lien de prévisualisation pour vos retours.",
       },
       {
@@ -84,40 +97,58 @@ const COPY: Record<
 export default function HomeProcess() {
   const [lang] = useLanguage();
   const c = COPY[lang];
-  const list = useRef<HTMLOListElement>(null);
-  const { scrollYProgress } = useScroll({ target: list, offset: ["start 75%", "end 55%"] });
-  const line = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <section className="bg-sky px-6 py-24 text-ink-invert md:py-32">
-      <div className="mx-auto grid max-w-7xl gap-14 md:px-4 lg:grid-cols-[1fr_1.3fr]">
-        <div className="lg:sticky lg:top-32 lg:self-start">
+    <section className="bg-brand px-6 py-24 text-white md:px-10 md:py-32">
+      <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
           <Reveal>
-            <p className="text-sm font-semibold text-brand">{c.eyebrow}</p>
-            <h2 className="mt-2 max-w-xl text-balance font-display text-3xl font-semibold md:text-5xl">
+            <p className="text-sm font-medium text-[#DFBE7F]">{c.eyebrow}</p>
+            <h2 className="mt-2 max-w-lg text-balance font-display text-3xl font-medium leading-[1.08] text-white md:text-[2.75rem]">
               {c.heading}
             </h2>
+            <p className="mt-5 max-w-md text-sm leading-relaxed tracking-[0.005em] text-white/75 md:text-base">
+              {c.sub}
+            </p>
+            <Link
+              href="/consultation"
+              className="mt-7 inline-flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-[#DFBE7F] underline decoration-[#DFBE7F]/40 underline-offset-8 transition-colors hover:text-white hover:decoration-white"
+            >
+              {c.cta} <ArrowRight size={15} aria-hidden="true" />
+            </Link>
           </Reveal>
+
+          <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-2xl border border-white/15 bg-brand-dark">
+            <Image
+              src="/redesign/studio-craft.jpg"
+              alt="Yakimel Empire Manhattan design and engineering studio at golden hour"
+              fill
+              sizes="(min-width: 1024px) 42vw, 100vw"
+              className="object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 via-black/30 to-transparent"
+            />
+            <p className="absolute bottom-3.5 left-4 right-4 text-xs text-white/90">
+              {c.caption}
+            </p>
+          </div>
         </div>
 
-        <ol ref={list} className="relative space-y-6 pl-10 md:pl-14">
-          <div aria-hidden="true" className="absolute bottom-2 left-[11px] top-2 w-px bg-ink-invert/10 md:left-[15px]">
-            <motion.div style={{ height: line }} className="w-px bg-brand shadow-[0_0_12px_rgba(15,76,63,0.48)]" />
-          </div>
+        <ol className="divide-y divide-white/15 border-y border-white/15 lg:col-span-7">
           {c.steps.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={0.05} className="relative">
-              <span
-                aria-hidden="true"
-                className="absolute -left-10 top-7 flex h-6 w-6 items-center justify-center rounded-full border border-brand/60 bg-cream md:-left-14 md:h-8 md:w-8"
-              >
-                <span className="h-2 w-2 rounded-full bg-brand" />
+            <Reveal as="li" key={s.title} delay={0.04 * i} className="grid gap-4 py-8 sm:grid-cols-[72px_1fr] md:py-10">
+              <span className="font-mono text-sm font-medium tabular-nums text-[#DFBE7F]">
+                {String(i + 1).padStart(2, "0")}.
               </span>
-              <div className="rounded-2xl border border-ink-invert/15 bg-white/60 p-7 transition-colors hover:border-brand/40 md:p-8">
-                <span className="font-mono text-sm font-semibold tabular-nums text-brand">
-                  {String(i + 1).padStart(2, "0")}.
-                </span>
-                <h3 className="mt-3 font-display text-2xl font-semibold">{s.title}</h3>
-                <p className="mt-3 leading-relaxed text-dim-invert">{s.body}</p>
+              <div>
+                <h3 className="font-display text-2xl font-medium leading-snug text-white">
+                  {s.title}
+                </h3>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed tracking-[0.005em] text-white/75 md:text-[15px]">
+                  {s.body}
+                </p>
               </div>
             </Reveal>
           ))}

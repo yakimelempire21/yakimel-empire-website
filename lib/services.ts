@@ -26,8 +26,8 @@ export const SERVICES_PAGE = {
   subtitle:
     "Every project starts with a free 20-minute call and a written quote. No hidden fees, no surprises.",
   heroCta: { label: "Book a Free 20-Min Call", href: "/consultation" },
-  heroImage: "/services/hero.png",
-  heroImageAlt: "A laptop and a phone showing a website design",
+  heroImage: "/redesign/hero-studio.jpg",
+  heroImageAlt: "A sunlit New York design studio desk showing a bespoke Yakimel Empire website on laptop and mobile",
   sectionTitle: "Choose the package you need.",
   note: "50% to start, 50% at launch. Monthly care plans include hosting, security, backups and small updates — cancel anytime with 30 days' notice. Domain name and third-party subscriptions (like Shopify) are billed separately.",
   cta: {
@@ -57,7 +57,7 @@ export const services: Service[] = [
     description:
       "5-page custom website for restaurants, salons, shops and local services — live in 7 days with Google Business Profile set up.",
     buttonLabel: "View Package",
-    image: "/services/business-website.jpg",
+    image: "/redesign/service-business.jpg",
     demoHref: "/demo",
     details: [
       "Custom 5-page mobile-first website",
@@ -76,7 +76,7 @@ export const services: Service[] = [
     description:
       "For medical clinics, doctors, dentists and labs. Online appointment booking, patient intake forms and priority support — live in 14 days.",
     buttonLabel: "View Package",
-    image: "/services/business-consultation.jpg",
+    image: "/redesign/service-clinic.jpg",
     demoHref: "/demo/clinic",
     details: [
       "Everything in Business Website",
@@ -95,7 +95,7 @@ export const services: Service[] = [
     description:
       "Full mobile-first Shopify store build or rebuild, faster checkout, SEO basics and abandoned-cart emails — live in 14 days. Starter setups from $799.",
     buttonLabel: "View Package",
-    image: "/services/shopify-store-setup.jpg",
+    image: "/redesign/service-shopify.jpg",
     demoHref: "/demo/store",
     details: [
       "Mobile-first storefront design & faster checkout",
@@ -115,7 +115,7 @@ export const services: Service[] = [
     description:
       "Mobile apps, web platforms, internal CRM dashboards and custom AI workflow automation built around your business.",
     buttonLabel: "Request a Quote",
-    image: "/services/app-ai-development.jpg",
+    image: "/redesign/service-apps-ai.jpg",
     details: [
       "Mobile app, web platform or marketplace",
       "Internal dashboards, CRM & workflow automation",

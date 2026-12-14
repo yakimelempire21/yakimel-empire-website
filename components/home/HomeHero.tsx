@@ -6,64 +6,64 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { LanguageSwitch, useLanguage, type Lang } from "@/lib/language";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const ease = [0.16, 1, 0.3, 1] as const;
 
 const COPY: Record<
   Lang,
   {
-    kicker: string;
+    location: string;
     title: string;
     body: string;
     primaryCta: string;
     demoCta: string;
-    pricingCta: string;
-    stripTitle: string;
+    footnote: string;
+    caption: string;
     guarantees: { stat: string; title: string; body: string }[];
   }
 > = {
   en: {
-    kicker: "New York · US, Canada & Haiti · English · Kreyòl · Français",
-    title: "Websites, stores & apps built to bring you clients.",
-    body: "Try a live demo before you pay. We launch business websites in 7 days, Shopify stores and clinic booking systems in 14 days — with hosting, security and monthly updates handled for you.",
+    location: "New York Digital Studio · US, Canada & Haiti",
+    title: "Websites, stores and apps crafted to win clients.",
+    body: "Explore live working demos before you spend a dollar. We launch custom business websites in 7 days and Shopify stores or clinic booking systems in 14 days — with hosting, security and monthly care handled for you.",
     primaryCta: "Book a Free 20-Min Call",
-    demoCta: "Try 7 live demos",
-    pricingCta: "See pricing",
-    stripTitle: "Clear scope, clear pricing, no guesswork.",
+    demoCta: "Explore 7 live demos",
+    footnote: "50% to start · 50% at launch · Fixed written quote within 24 hours",
+    caption: "Bespoke desktop & mobile craft · Yakimel Empire LLC",
     guarantees: [
-      { stat: "7 days", title: "Fast launch", body: "Business websites delivered live in one week." },
-      { stat: "7 demos", title: "Try before you buy", body: "Test real booking, menus & checkout right now." },
-      { stat: "50 / 50", title: "Simple payment", body: "Half to start, half when your site goes live." },
-      { stat: "3 langs", title: "We speak your language", body: "Full support in English, Kreyòl & Français." },
+      { stat: "7 days", title: "Rapid launch", body: "Custom 5-page business websites delivered live in one week." },
+      { stat: "7 demos", title: "Try before you buy", body: "Test real menus, online booking and checkout right now." },
+      { stat: "50 / 50", title: "Clear payment terms", body: "Half to begin, half when you approve the final launch." },
+      { stat: "3 langs", title: "Direct multilingual team", body: "Full project support in English, Kreyòl and Français." },
     ],
   },
   ht: {
-    kicker: "New York · Etazini, Kanada & Ayiti · English · Kreyòl · Français",
+    location: "Estidyo Dijital New York · Etazini, Kanada & Ayiti",
     title: "Sit entènèt, boutik ak aplikasyon ki fèt pou rale kliyan.",
-    body: "Teste yon demo vivan anvan ou peye. Nou mete sit biznis ou an liy nan 7 jou, boutik Shopify ak sistèm randevou klinik nan 14 jou — ak hosting, sekirite epi mizajou chak mwa enkli.",
+    body: "Teste demo vivan nou yo anvan ou depanse yon goud. Nou mete sit biznis ou an liy nan 7 jou, epi boutik Shopify ak sistèm randevou klinik nan 14 jou — ak hosting, sekirite epi sipò chak mwa enkli.",
     primaryCta: "Rezeve yon apèl gratis (20 min)",
     demoCta: "Teste 7 demo vivan",
-    pricingCta: "Wè pri yo",
-    stripTitle: "Travay klè, pri klè, san sipriz.",
+    footnote: "50% pou kòmanse · 50% lè sit la an liy · Devis klè nan 24 èdtan",
+    caption: "Konsepsyon sou mezi pou telefòn ak òdinatè · Yakimel Empire LLC",
     guarantees: [
-      { stat: "7 jou", title: "Lansman rapid", body: "Sit biznis ou prè epi an liy nan yon sèl semèn." },
-      { stat: "7 demo", title: "Teste anvan ou achte", body: "Eseye randevou, meni ak kòmand dirèkteman kounye a." },
-      { stat: "50 / 50", title: "Pèman senp", body: "Mwatye pou kòmanse, mwatye lè sit la an liy." },
-      { stat: "3 lang", title: "Nou pale lang ou", body: "Sèvis konplè an Kreyòl, Angle ak Franse." },
+      { stat: "7 jou", title: "Lansman rapid", body: "Sit biznis 5 paj prè epi an liy nan yon sèl semèn." },
+      { stat: "7 demo", title: "Teste anvan ou peye", body: "Eseye meni, randevou ak pèman an liy dirèkteman kounye a." },
+      { stat: "50 / 50", title: "Kondisyon klè", body: "Mwatye pou kòmanse, mwatye lè ou valide rezilta final la." },
+      { stat: "3 lang", title: "Ekip ki pale lang ou", body: "Akonpayman konplè an Kreyòl, Angle ak Franse." },
     ],
   },
   fr: {
-    kicker: "New York · États-Unis, Canada & Haïti · English · Kreyòl · Français",
-    title: "Sites web, boutiques et apps conçus pour attirer des clients.",
-    body: "Testez une démo interactive avant de payer. Nous lançons votre site professionnel en 7 jours et vos boutiques Shopify ou systèmes de réservation en 14 jours — hébergement et mises à jour inclus.",
+    location: "Studio Digital New York · États-Unis, Canada & Haïti",
+    title: "Sites web, boutiques et apps conçus pour convaincre.",
+    body: "Testez nos démos interactives avant de vous engager. Nous livrons votre site vitrine en 7 jours et votre boutique Shopify ou portail de réservation en 14 jours — hébergement, sécurité et suivi mensuel inclus.",
     primaryCta: "Réserver un appel gratuit (20 min)",
-    demoCta: "Essayer 7 démos",
-    pricingCta: "Voir les tarifs",
-    stripTitle: "Un cadre clair, des tarifs transparents, zéro surprise.",
+    demoCta: "Essayer les 7 démos",
+    footnote: "50 % au démarrage · 50 % à la mise en ligne · Devis écrit sous 24 h",
+    caption: "Design sur mesure mobile & desktop · Yakimel Empire LLC",
     guarantees: [
-      { stat: "7 jours", title: "Mise en ligne rapide", body: "Votre site vitrine livré et en ligne en une semaine." },
-      { stat: "7 démos", title: "Essayez avant d'acheter", body: "Testez réservation, menu et paiement dès maintenant." },
-      { stat: "50 / 50", title: "Paiement simple", body: "50 % au démarrage, 50 % à la mise en ligne." },
-      { stat: "3 langues", title: "À votre écoute", body: "Accompagnement en Français, Kreyòl et Anglais." },
+      { stat: "7 jours", title: "Mise en ligne rapide", body: "Site professionnel 5 pages livré et en ligne en une semaine." },
+      { stat: "7 démos", title: "Essayez avant d'acheter", body: "Testez réservation, menu et panier en conditions réelles." },
+      { stat: "50 / 50", title: "Paiement transparent", body: "La moitié au démarrage, le solde à la validation finale." },
+      { stat: "3 langues", title: "Équipe dédiée", body: "Accompagnement direct en Français, Kreyòl et Anglais." },
     ],
   },
 };
@@ -74,105 +74,116 @@ export default function HomeHero() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-sky pt-28 text-ink md:pt-36">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.65),transparent_70%)]"
-        />
-        <div className="relative mx-auto max-w-5xl px-6 text-center">
-          <div className="mb-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
-            <motion.p
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease }}
-              className="text-xs font-medium tracking-wide text-ink/75 sm:text-sm"
-            >
-              {c.kicker}
-            </motion.p>
+      <section className="relative overflow-hidden bg-bg pb-16 pt-28 text-ink md:pb-24 md:pt-32">
+        <div className="mx-auto max-w-7xl px-6 md:px-10">
+          {/* Quiet editorial utility line + language selector */}
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-ink/10 pb-5">
+            <p className="text-xs font-medium tracking-wide text-dim sm:text-sm">
+              {c.location}
+            </p>
             <LanguageSwitch tone="light" />
           </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, ease }}
-            className="mx-auto max-w-4xl text-balance font-display text-[2.65rem] font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-[4.5rem]"
-          >
-            {c.title}
-          </motion.h1>
+          {/* Balanced 2-column asymmetric split with items-stretch */}
+          <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="flex flex-col justify-between py-2 lg:col-span-5">
+              <div>
+                <motion.h1
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.65, ease }}
+                  className="max-w-xl text-balance font-display text-[2.5rem] font-medium leading-[1.04] text-ink sm:text-[3.35rem] lg:text-[3.6rem]"
+                >
+                  {c.title}
+                </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease, delay: 0.12 }}
-            className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-ink/80 md:text-xl"
-          >
-            {c.body}
-          </motion.p>
+                <motion.p
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, ease, delay: 0.08 }}
+                  className="mt-6 max-w-lg text-base leading-relaxed text-dim md:text-[17px]"
+                >
+                  {c.body}
+                </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease, delay: 0.22 }}
-            className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3"
-          >
-            <Link
-              href="/consultation"
-              className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-brand px-8 py-4 text-base font-semibold text-white shadow-[0_14px_30px_-12px_rgba(14,59,50,0.6)] transition-all hover:-translate-y-0.5 hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, ease, delay: 0.14 }}
+                  className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4"
+                >
+                  <Link
+                    href="/consultation"
+                    className="group inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                  >
+                    {c.primaryCta}
+                    <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                  <Link
+                    href="/demo"
+                    className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap py-2 text-sm font-semibold text-ink underline decoration-gold/70 underline-offset-8 transition-colors hover:text-brand hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                  >
+                    {c.demoCta}
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </motion.div>
+              </div>
+
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.22 }}
+                className="mt-10 border-t border-ink/10 pt-5 text-xs text-dim"
+              >
+                {c.footnote}
+              </motion.p>
+            </div>
+
+            {/* Dominant 16:9 Studio Photography Carrier */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, ease, delay: 0.12 }}
+              className="relative min-h-[300px] overflow-hidden rounded-2xl border border-ink/10 bg-cream sm:min-h-[420px] lg:col-span-7 lg:h-full"
             >
-              {c.primaryCta}
-              <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
-            </Link>
-            <Link
-              href="/demo"
-              className="inline-flex items-center gap-1.5 whitespace-nowrap py-3 text-base font-semibold text-ink underline decoration-brand/40 underline-offset-4 transition-colors hover:text-brand hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-            >
-              {c.demoCta}
-              <span aria-hidden="true">→</span>
-            </Link>
-            <Link
-              href="/pricing"
-              className="whitespace-nowrap py-3 text-base font-medium text-ink/75 underline-offset-4 transition-colors hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-            >
-              {c.pricingCta}
-            </Link>
-          </motion.div>
+              <Image
+                src="/redesign/hero-studio.jpg"
+                alt="Sunlit New York digital design studio desk displaying a Yakimel Empire client website on laptop and mobile"
+                fill
+                priority
+                sizes="(min-width: 1024px) 58vw, 100vw"
+                className="object-cover object-center"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/65 via-black/25 to-transparent"
+              />
+              <p className="absolute bottom-4 left-5 right-5 text-xs font-medium tracking-wide text-white/90">
+                {c.caption}
+              </p>
+            </motion.div>
+          </div>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease, delay: 0.28 }}
-          className="relative mx-auto mt-12 max-w-6xl px-2 md:mt-14"
-        >
-          <Image
-            src="/hero-devices.webp"
-            alt="DigiMarket, a platform built by Yakimel Empire, shown on a laptop and a phone"
-            width={1450}
-            height={517}
-            priority
-            sizes="(min-width: 1152px) 1152px, 100vw"
-            className="h-auto w-full [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
-          />
-        </motion.div>
       </section>
 
-      <section className="border-t border-ink/10 bg-cream px-6 py-12 text-ink md:py-14">
-        <div className="mx-auto max-w-7xl md:px-4">
-          <div className="mb-8 flex flex-col justify-between gap-3 border-b border-ink/10 pb-6 md:flex-row md:items-end">
-            <h2 className="font-display text-2xl font-bold leading-tight md:text-3xl">
-              {c.stripTitle}
-            </h2>
-            <p className="text-sm text-dim">
-              Yakimel Empire LLC · New York
-            </p>
-          </div>
-          <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {c.guarantees.map((g) => (
-              <li key={g.title} className="space-y-1.5">
-                <p className="font-mono text-2xl font-bold tabular-nums text-brand">{g.stat}</p>
-                <p className="font-display text-lg font-bold text-ink">{g.title}</p>
-                <p className="text-sm leading-relaxed text-dim">{g.body}</p>
+      {/* Full-width architectural proof strip below the hero split */}
+      <section className="border-y border-ink/10 bg-cream px-6 py-12 text-ink md:px-10 md:py-14">
+        <div className="mx-auto max-w-7xl">
+          <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-ink/10">
+            {c.guarantees.map((g, i) => (
+              <li
+                key={g.title}
+                className={i === 0 ? "lg:pr-8" : i === 3 ? "lg:pl-8" : "lg:px-8"}
+              >
+                <p className="font-mono text-2xl font-semibold tabular-nums text-brand">
+                  {g.stat}
+                </p>
+                <p className="mt-2 font-display text-lg font-medium text-ink">
+                  {g.title}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-dim">
+                  {g.body}
+                </p>
               </li>
             ))}
           </ul>

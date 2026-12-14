@@ -101,16 +101,16 @@ export default function HomeFAQ() {
   const c = COPY[lang];
 
   return (
-    <section className="bg-cream px-6 py-24 md:py-32">
-      <div className="mx-auto grid max-w-7xl gap-12 md:px-4 lg:grid-cols-[1fr_1.6fr]">
+    <section className="border-t border-ink/10 bg-surface px-6 py-24 md:px-10 md:py-28">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.55fr]">
         <div>
-          <p className="text-sm font-semibold text-brand">{c.eyebrow}</p>
-          <h2 className="mt-2 text-balance font-display text-3xl font-bold text-ink md:text-5xl">
+          <p className="text-sm font-medium text-gold">{c.eyebrow}</p>
+          <h2 className="mt-2 text-balance font-display text-3xl font-medium leading-[1.08] text-ink md:text-5xl">
             {c.heading}
           </h2>
           <Link
             href="/faq"
-            className="mt-6 inline-block text-sm font-semibold text-brand underline-offset-4 hover:underline"
+            className="mt-6 inline-block text-sm font-semibold text-brand underline decoration-ink/20 underline-offset-8 transition-colors hover:decoration-brand"
           >
             {c.allLink}
           </Link>
@@ -119,15 +119,15 @@ export default function HomeFAQ() {
         <div className="divide-y divide-ink/12 border-y border-ink/12">
           {c.questions.map((item) => (
             <details key={item.q} className="group py-6">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-lg font-bold text-ink [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-lg font-medium text-ink [&::-webkit-details-marker]:hidden md:text-xl">
                 {item.q}
                 <Plus
-                  size={20}
+                  size={18}
                   aria-hidden="true"
-                  className="shrink-0 text-brand transition-transform group-open:rotate-45"
+                  className="shrink-0 text-gold transition-transform duration-200 group-open:rotate-45"
                 />
               </summary>
-              <p className="mt-3 max-w-2xl leading-relaxed text-dim">{item.a}</p>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-dim md:text-[15px]">{item.a}</p>
             </details>
           ))}
         </div>
