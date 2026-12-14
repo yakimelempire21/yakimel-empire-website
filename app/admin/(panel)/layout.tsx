@@ -17,7 +17,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const user = await requireUser();
   const can = (a: Area) => canAccess(user.role, a);
 
-  const [[openInbox], [openTickets], [unread], apps, [pendingReviews], [newApplicants]] = await Promise.all([
+  const [[openInbox], [openTickets], [unread], apps, [pendingReviews], [newApplicants], company] = await Promise.all([
     can("inbox") ? db.select({ n: count() }).from(t.conversations).where(eq(t.conversations.status, "OPEN")) : [{ n: 0 }],
     can("tickets") ? db.select({ n: count() }).from(t.supportTickets).where(eq(t.supportTickets.status, "OPEN")) : [{ n: 0 }],
     db
@@ -34,9 +34,9 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     can("employees")
       ? db.select({ n: count() }).from(t.jobApplications).where(eq(t.jobApplications.status, "NEW")).catch(() => [{ n: 0 }])
       : [{ n: 0 }],
+    db.query.companies.findFirst({ columns: { name: true, legalName: true } }).catch(() => null),
   ]);
 
-  // `area` decides visibility; links without an area are planned for later phases.
   const groups: { label?: string; links: (NavLink & { area?: Area })[] }[] = [
     { links: [{ label: "Overview", href: "/admin", icon: "overview", area: "dashboard" }] },
     {
@@ -86,16 +86,16 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       ],
     },
     {
-      label: "Analytics",
-      links: [{ label: "Company Analytics", icon: "analytics", soon: true, area: "dashboard" }],
+      label: "Intelligence",
+      links: [{ label: "Company Analytics", href: "/admin/analytics", icon: "analytics", area: "dashboard" }],
     },
     {
       label: "System",
       links: [
         { label: "Users & Roles", href: "/admin/roles", icon: "roles", area: "roles" },
         { label: "Audit Logs", href: "/admin/audit", icon: "audit", area: "security" },
-        { label: "Integrations", icon: "integrations", soon: true, area: "roles" },
-        { label: "Settings", icon: "settings", soon: true, area: "roles" },
+        { label: "Integrations", href: "/admin/integrations", icon: "integrations", area: "roles" },
+        { label: "Settings", href: "/admin/settings", icon: "settings", area: "roles" },
       ],
     },
   ];
@@ -105,7 +105,13 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     .filter((g) => g.links.length > 0);
 
   return (
-    <AdminShell groups={visible} user={{ name: user.name, roleName: user.roleName }} unread={unread.n} logout={logout}>
+    <AdminShell
+      groups={visible}
+      user={{ name: user.name, roleName: user.roleName }}
+      organization={{ name: company?.name ?? "YAKIMEL", legalName: company?.legalName ?? "Yakimel Empire LLC" }}
+      unread={unread.n}
+      logout={logout}
+    >
       {children}
     </AdminShell>
   );

@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { desc, eq } from "drizzle-orm";
-import { Badge, EmptyState, PageHeader, Table } from "@/components/admin/ui";
+import { Badge, EmptyState, ExportCsvButton, PageHeader, Table } from "@/components/admin/ui";
 import { requireUser } from "@/lib/admin/auth";
 import { formatDate, humanize } from "@/lib/admin/format";
 import { db, tables as t } from "@/lib/db";
 
 const tone = (a: string) =>
-  a === "DELETE" || a === "LOGIN_FAILED" ? "red" : a === "PERMISSION_CHANGE" ? "amber" : a === "CREATE" ? "green" : a === "UPDATE" ? "blue" : "gray";
+  a === "DELETE" || a === "LOGIN_FAILED" ? "red" : a === "PERMISSION_CHANGE" || a === "EXPORT" ? "amber" : a === "CREATE" ? "green" : a === "UPDATE" ? "blue" : "gray";
 
 const LINKS: Record<string, string> = {
   client: "/admin/clients/",
@@ -45,8 +45,9 @@ export default async function AuditLogsPage({ searchParams }: { searchParams: Pr
     <>
       <PageHeader
         title="Audit Logs"
-        description="Every sign-in and change made in YAKIMEL OS, newest first."
+        description="Every sign-in, data export, and change made in YAKIMEL OS, newest first."
         back={{ href: "/admin/security", label: "Security Center" }}
+        action={<ExportCsvButton entity="audit" />}
       />
       {rows.length === 0 ? (
         <EmptyState title="No activity yet" />

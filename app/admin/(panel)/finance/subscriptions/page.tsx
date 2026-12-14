@@ -34,7 +34,7 @@ export default async function SubscriptionsPage() {
       {subs.length === 0 ? (
         <EmptyState
           title="No subscriptions yet"
-          body="Add client plans like Website Maintenance ($79/month) and company costs like hosting or software."
+          body="Add client plans like Business Website Care ($199/month) and company costs like hosting or software."
         />
       ) : (
         <Table head={["Name", "Type", "Client / vendor", "Amount", "Monthly", "Next date", "Status"]}>

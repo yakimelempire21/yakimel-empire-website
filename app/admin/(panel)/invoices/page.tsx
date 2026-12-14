@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { desc } from "drizzle-orm";
-import { Badge, EmptyState, PageHeader, Table, primaryButton } from "@/components/admin/ui";
+import { Badge, EmptyState, ExportCsvButton, PageHeader, Table, primaryButton } from "@/components/admin/ui";
 import { requireUser } from "@/lib/admin/auth";
 import { balance, displayStatus, invoiceNumber } from "@/lib/admin/finance";
 import { formatDate, formatMoney, humanize, statusTone } from "@/lib/admin/format";
@@ -36,9 +36,12 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
         title="Invoices"
         description={`${formatMoney(outstanding)} outstanding`}
         action={
-          <Link href="/admin/invoices/new" className={primaryButton}>
-            New invoice
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <ExportCsvButton entity="invoices" />
+            <Link href="/admin/invoices/new" className={primaryButton}>
+              New invoice
+            </Link>
+          </div>
         }
       />
       <FinanceTabs active="invoices" />

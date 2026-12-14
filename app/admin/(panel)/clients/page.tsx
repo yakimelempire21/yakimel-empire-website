@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { count, desc, eq, ilike, or, and } from "drizzle-orm";
-import { Badge, EmptyState, PageHeader, Table, inputClass, primaryButton } from "@/components/admin/ui";
+import { Badge, EmptyState, ExportCsvButton, PageHeader, Table, inputClass, primaryButton } from "@/components/admin/ui";
 import { requireUser } from "@/lib/admin/auth";
 import { CLIENT_STATUSES, formatDate, humanize, statusTone } from "@/lib/admin/format";
 import { db, tables as t } from "@/lib/db";
@@ -48,9 +48,12 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
         title="Clients"
         description="Leads and customers. Website requests are added here automatically."
         action={
-          <Link href="/admin/clients/new" className={primaryButton}>
-            New client
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <ExportCsvButton entity="clients" />
+            <Link href="/admin/clients/new" className={primaryButton}>
+              New client
+            </Link>
+          </div>
         }
       />
 

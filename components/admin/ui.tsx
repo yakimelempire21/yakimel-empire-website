@@ -10,9 +10,9 @@ export const inputClass =
   "w-full rounded-xl border border-os-ink/20 bg-white px-3.5 py-2.5 text-sm text-os-ink placeholder:text-os-muted/60 focus:border-os-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-os-accent/40";
 export const labelClass = "mb-1.5 block text-xs font-medium uppercase tracking-wider text-os-muted";
 export const primaryButton =
-  "inline-flex items-center justify-center gap-2 rounded-xl bg-os-ink px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-os-accent disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-os-accent";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-os-ink px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-os-accent disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-os-accent";
 export const secondaryButton =
-  "inline-flex items-center justify-center gap-2 rounded-xl border border-os-ink/25 bg-white px-4 py-2.5 text-sm font-medium text-os-ink transition-colors hover:border-os-accent hover:bg-os-accent/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-os-accent";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-os-ink/25 bg-white px-4 py-2.5 text-sm font-medium text-os-ink transition-colors hover:border-os-accent hover:bg-os-accent/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-os-accent";
 
 export function PageHeader({
   title,
@@ -79,7 +79,7 @@ export function EmptyState({ title, body, action }: { title: string; body?: stri
 export function Table({ head, children }: { head: string[]; children: React.ReactNode }) {
   return (
     <Card className="overflow-x-auto">
-      <table className="w-full min-w-[640px] text-left text-sm">
+      <table className="w-full min-w-[640px] text-left text-sm tabular-nums">
         <thead>
           <tr className="border-b border-os-ink/15 text-xs uppercase tracking-wider text-os-muted">
             {head.map((h) => (
@@ -156,5 +156,39 @@ export function SelectField({
         ))}
       </select>
     </label>
+  );
+}
+
+/** Triggers a direct browser file download from an audited export endpoint without Next.js prefetching. */
+export function ExportCsvButton({
+  entity,
+  label = "Export CSV",
+  className = "",
+}: {
+  entity: "clients" | "invoices" | "expenses" | "audit";
+  label?: string;
+  className?: string;
+}) {
+  return (
+    <form action={`/api/admin/export/${entity}`} method="get" className={className ? undefined : "inline-flex"}>
+      <button type="submit" className={`${secondaryButton} ${className}`}>
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" x2="12" y1="15" y2="3" />
+        </svg>
+        {label}
+      </button>
+    </form>
   );
 }

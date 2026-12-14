@@ -1,5 +1,5 @@
 import { desc, gte, sql } from "drizzle-orm";
-import { Card, EmptyState, PageHeader, Table } from "@/components/admin/ui";
+import { Card, EmptyState, ExportCsvButton, PageHeader, Table } from "@/components/admin/ui";
 import { requireUser } from "@/lib/admin/auth";
 import { EXPENSE_CATEGORIES } from "@/lib/admin/finance";
 import { formatDate, formatMoney } from "@/lib/admin/format";
@@ -28,7 +28,11 @@ export default async function ExpensesPage() {
 
   return (
     <>
-      <PageHeader title="Expenses" description={`${formatMoney(monthTotal)} spent this month`} />
+      <PageHeader
+        title="Expenses"
+        description={`${formatMoney(monthTotal)} spent this month`}
+        action={<ExportCsvButton entity="expenses" />}
+      />
       <FinanceTabs active="expenses" />
 
       <Card className="mb-6 p-5">
